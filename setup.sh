@@ -46,7 +46,8 @@ ensure_privileges() {
   fi
 
   info "Root access is required to manage the Ly configuration."
-  exec sudo bash "$SCRIPT_PATH" "$@"
+  sudo -v
+  exec sudo -n bash "$SCRIPT_PATH" "$@"
 }
 
 ensure_privileges "$@"
